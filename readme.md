@@ -808,8 +808,8 @@ It is held in memory only, deliberately: writing it to disk would make a fresh l
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/UzairGHat/Mark 2.git
-cd Mark 2
+git clone https://github.com/UzairGHat/Mark-2.git
+cd Mark-2
 python setup.py        # installs deps for YOUR OS + the browser automation engine
 python main.py
 ```
