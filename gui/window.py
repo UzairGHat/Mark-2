@@ -148,9 +148,9 @@ class MainWindow(QMainWindow):
         self.on_voice_change   = None   # callable: () -> None — rebuild session with new voice
         self.on_audio_device_change = None  # callable: () -> None — reopen audio streams
         self._confirm_overlay  = None   # live ConfirmBanner, if one is on screen
-        self.get_plugins       = None   # callable: () -> list[dict], set by Mark 2Live
-        self.get_plugin_settings = None # callable: () -> list[dict] settings schemas, set by Mark 2Live
-        self.on_wake_toggle    = None   # callable: (enable: bool) -> str, set by Mark 2Live
+        self.get_plugins       = None   # callable: () -> list[dict], set by Mark2Live
+        self.get_plugin_settings = None # callable: () -> list[dict] settings schemas, set by Mark2Live
+        self.on_wake_toggle    = None   # callable: (enable: bool) -> str, set by Mark2Live
         self.on_wake_manual    = None   # callable: () -> None — manual sleep/wake
         self.on_push_to_talk   = None   # callable: (enable: bool) -> str scope
         self.ptt_hold          = None   # callable: (held: bool) -> None — windowed chord
@@ -2348,7 +2348,7 @@ class MainWindow(QMainWindow):
                 key = winreg.OpenKey(winreg.HKEY_CURRENT_USER,
                     r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_READ)
                 try:
-                    winreg.QueryValueEx(key, "Mark 2_AI")
+                    winreg.QueryValueEx(key, "Mark2_AI")
                     return True
                 except FileNotFoundError:
                     return False
@@ -2371,11 +2371,11 @@ class MainWindow(QMainWindow):
                 reg = winreg.OpenKey(winreg.HKEY_CURRENT_USER,
                     r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_ALL_ACCESS)
                 if currently_on:
-                    winreg.DeleteValue(reg, "Mark 2_AI")
+                    winreg.DeleteValue(reg, "Mark2_AI")
                 else:
                     pythonw = Path(sys.executable).parent / "pythonw.exe"
                     exe = str(pythonw if pythonw.exists() else sys.executable)
-                    winreg.SetValueEx(reg, "Mark 2_AI", 0, winreg.REG_SZ,
+                    winreg.SetValueEx(reg, "Mark2_AI", 0, winreg.REG_SZ,
                                       f'"{exe}" "{script}"')
                 winreg.CloseKey(reg)
             elif _OS == "Darwin":
@@ -2451,7 +2451,7 @@ class MainWindow(QMainWindow):
                         "awake": bool(s.get("awake"))}
             except Exception:
                 pass
-        # Before Mark 2Live has wired its callback (drawer built at startup).
+        # Before Mark2Live has wired its callback (drawer built at startup).
         ready, enabled = False, False
         try:
             from core.wake_word import is_ready
@@ -2610,7 +2610,7 @@ class MainWindow(QMainWindow):
                 self._wake_dl_sig.emit(ok, msg)
             threading.Thread(target=_work, daemon=True).start()
             return
-        # Already downloaded → just flip enabled/disabled through Mark 2Live.
+        # Already downloaded → just flip enabled/disabled through Mark2Live.
         if self.on_wake_toggle:
             try:
                 self.on_wake_toggle(not st["enabled"])

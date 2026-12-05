@@ -590,7 +590,7 @@ def test_regressions(before: dict | None, after: dict | None) -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 #  Profiles
 # ─────────────────────────────────────────────────────────────────────────────
-class _Mark 2Profile:
+class _Mark2Profile:
     """This assistant, improved by itself. Its rules cannot be read from the
     files alone: tools run on worker threads, Qt widgets may only be made on
     the main thread, and the screen is reached through thread-safe `player`
@@ -623,7 +623,7 @@ class _Mark 2Profile:
             return ""
         lines = []
         for node in tree.body:
-            if not (isinstance(node, ast.ClassDef) and node.name == "Mark 2UI"):
+            if not (isinstance(node, ast.ClassDef) and node.name == "Mark2UI"):
                 continue
             for f in node.body:
                 if not isinstance(f, ast.FunctionDef) or f.name.startswith("_"):
@@ -715,7 +715,7 @@ class _Mark 2Profile:
         return out
 
 
-_PROFILES = [_Mark 2Profile()]
+_PROFILES = [_Mark2Profile()]
 
 
 def static_problems(folder: Path, written: dict[str, str], stack: dict) -> dict[str, str]:

@@ -88,7 +88,7 @@ def _sample(schema: dict) -> dict:
 
 
 class Player:
-    """Stands in for Mark 2UI. Records every call; every method is safe to call
+    """Stands in for Mark2UI. Records every call; every method is safe to call
     from any thread, as the real ones are."""
 
     def __init__(self):

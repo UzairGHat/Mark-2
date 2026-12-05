@@ -243,7 +243,7 @@ when it next happens, a switch to turn each one off.
 
 `ui.py` was a single 6,484-line file. It is now the `gui/` package — theme, metrics,
 HUD, widgets, overlays, providers panel, window, style and reactor — and `ui.py`
-keeps `Mark 2UI` and **re-exports every name it ever defined**, so every plugin
+keeps `Mark2UI` and **re-exports every name it ever defined**, so every plugin
 written against an older Mark still imports what it imported.
 
 The reactor core is a real 3-D projection — sphere, gyro rings, orbit and platform,
@@ -270,7 +270,7 @@ reach them.
 * The check-in's three subjects were written into the code. They are the routine's list now.
 * The content panel could stay hidden after a quiz had been on screen.
 * `&` in *ENGINE & PROVIDERS* and *SAVE & APPLY* was drawn as an underscore — Qt reads a single ampersand as a keyboard-mnemonic marker.
-* `Mark 2UI.glance()` called an avatar attribute that no longer existed, so every "look at this" from a plugin silently did nothing.
+* `Mark2UI.glance()` called an avatar attribute that no longer existed, so every "look at this" from a plugin silently did nothing.
 
 #### 🎚️ Controls that take the number you said
 
@@ -845,7 +845,7 @@ python main.py
 ```
 Mark 2/
 ├── main.py                   # Core loop — Gemini Live session, audio I/O, viseme extraction, tool dispatch
-├── ui.py                     # Mark 2UI — what main.py builds and plugins receive as `player`;
+├── ui.py                     # Mark2UI — what main.py builds and plugins receive as `player`;
 │                             #   re-exports every name the old single-file ui.py defined
 ├── gui/                      # The HUD itself
 │   ├── theme.py              # Palette, config, constants, version

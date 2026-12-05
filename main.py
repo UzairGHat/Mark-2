@@ -58,7 +58,7 @@ import sounddevice as sd
 import numpy as np
 from google import genai
 from google.genai import types
-from ui import Mark 2UI
+from ui import Mark2UI
 from memory.memory_manager import (
     load_memory, update_memory, format_memory_for_prompt,
     save_session_summary, pop_last_session,
@@ -388,7 +388,7 @@ TOOL_DECLARATIONS = [
     # handling is woven into live-session state — vision capture/injection,
     # camera stream, memory writes, the monitor engine, and shutdown. All other
     # tools live in their own action file and are auto-discovered by
-    # core.action_loader (see Mark 2Live.__init__).
+    # core.action_loader (see Mark2Live.__init__).
     {
         "name": "system_status",
         "description": (
@@ -589,8 +589,8 @@ def _keep_context_of(exc: BaseException) -> bool:
     return True
 
 
-class Mark 2Live:
-    def __init__(self, ui: Mark 2UI):
+class Mark2Live:
+    def __init__(self, ui: Mark2UI):
         # Platform limits are announced once per run, not once per
         # reconnect: a dropped connection is not news about Wayland.
         self._platform_notes_shown = False
@@ -3050,12 +3050,12 @@ def _exit_process(code: int = 0) -> None:
 
 
 def main():
-    ui = Mark 2UI("face.png")
+    ui = Mark2UI("face.png")
     holder: dict = {}
 
     def runner():
         ui.wait_for_api_key()
-        mark2 = Mark 2Live(ui)
+        mark2 = Mark2Live(ui)
         holder["mark2"] = mark2
         try:
             asyncio.run(mark2.run())
